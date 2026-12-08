@@ -10,7 +10,7 @@ import java.util.List;
  * @param <T> tipo do elemento representado em cada linha
  * @author Equipe CoffeeCandy
  */
-public abstract class EntidadeTableModel<T> extends AbstractTableModel {
+public abstract class EntidadeTableModel<T> extends AbstractTableModel {  // Roteiro Breno: TableModel genérico reutilizado pelos cadastros.
 
     private static final long serialVersionUID = 1L;
 

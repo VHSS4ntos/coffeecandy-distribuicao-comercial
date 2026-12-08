@@ -16,7 +16,7 @@ import java.sql.SQLException;
  */
 public final class ConexaoBanco {
 
-    private static final String URL_PADRAO = "jdbc:h2:./dados/distribuicao";
+    private static final String URL_PADRAO = "jdbc:h2:./dados/distribuicao";  // Roteiro Victor: H2 embarcado em ./dados/distribuicao, sem servidor externo.
     private static final String USUARIO_PADRAO = "sa";
     private static final String SENHA_PADRAO = "";
 
@@ -31,7 +31,7 @@ public final class ConexaoBanco {
      * @return conexão aberta
      * @throws PersistenciaException se não for possível conectar ao banco
      */
-    public static Connection obterConexao() throws PersistenciaException {
+    public static Connection obterConexao() throws PersistenciaException {  // Roteiro Victor: abertura das conexões JDBC com o H2.
         try {
             return DriverManager.getConnection(urlAtual, USUARIO_PADRAO, SENHA_PADRAO);
         } catch (SQLException e) {

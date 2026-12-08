@@ -93,7 +93,7 @@ public final class PainelPedidos extends JPanel {
         JButton btnAbrir = TemaVisual.criarBotaoSecundario("Abrir / Editar");
         btnAbrir.addActionListener(e -> acaoAbrirOuEditar());
 
-        JButton btnFaturar = TemaVisual.criarBotaoSucesso("Faturar");
+        JButton btnFaturar = TemaVisual.criarBotaoSucesso("Faturar");  // Roteiro Breno: ação Faturar grava o snapshot da comissão.
         btnFaturar.addActionListener(e -> acaoFaturar());
 
         JButton btnCancelar = TemaVisual.criarBotaoAviso("Cancelar Pedido");
@@ -202,7 +202,7 @@ public final class PainelPedidos extends JPanel {
                 atualizarDetalheSelecionado();
             }
         });
-        tabelaPedidos.addMouseListener(new MouseAdapter() {
+        tabelaPedidos.addMouseListener(new MouseAdapter() {  // Roteiro Breno: mestre-detalhe — selecionar pedido atualiza a tabela de itens.
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2 && tabelaPedidos.getSelectedRow() >= 0) {
@@ -388,7 +388,7 @@ public final class PainelPedidos extends JPanel {
         DialogPedido dialog = new DialogPedido(pai, controller, null);
         dialog.setVisible(true);
         if (dialog.isConfirmado()) {
-            atualizarTela();
+            atualizarTela();  // Roteiro Breno: breakpoint PainelPedidos:391 — atualizarTela() após salvar.
         }
     }
 

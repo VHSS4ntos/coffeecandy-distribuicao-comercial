@@ -15,7 +15,7 @@ import java.util.List;
  * @param <T> tipo do cadastro
  * @author Equipe CoffeeCandy
  */
-public interface CadastroDAO<T extends EntidadeCadastral> extends GenericDAO<T> {
+public interface CadastroDAO<T extends EntidadeCadastral> extends GenericDAO<T> {  // Roteiro Victor: acrescenta ativos, pesquisa, alteração de ativo e verificação de vínculos.
 
     /**
      * Lista apenas os cadastros ativos, que podem ser usados em novos pedidos.

@@ -9,7 +9,7 @@ package br.edu.utfpr.coffeecandy.distribuicao.exception;
  *
  * @author Equipe CoffeeCandy
  */
-public class PersistenciaException extends Exception {
+public class PersistenciaException extends Exception {  // Roteiro Victor: exceção de persistência mantém o serviço independente do JDBC.
 
     private static final long serialVersionUID = 1L;
 

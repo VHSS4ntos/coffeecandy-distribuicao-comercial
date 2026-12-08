@@ -17,7 +17,7 @@ import javax.swing.text.DocumentFilter;
  *
  * @author Equipe CoffeeCandy
  */
-public enum Mascara {
+public enum Mascara {  // Roteiro Victor/Breno: DocumentFilter aplica CPF/CNPJ/telefone/CEP/e-mail/número/decimal; só guia a digitação.
 
     /** CPF no formato 000.000.000-00. */
     CPF("000.000.000-00", 11),

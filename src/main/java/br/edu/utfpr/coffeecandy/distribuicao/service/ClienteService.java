@@ -44,7 +44,7 @@ public class ClienteService extends CadastroService<Cliente> {
         if (digitosCpf.isEmpty()) {
             throw new ValidacaoException("cpf", "Informe o CPF do cliente.");
         }
-        if (!ValidadorDocumento.isCpfValido(digitosCpf)) {
+        if (!ValidadorDocumento.isCpfValido(digitosCpf)) {  // Roteiro Victor: validação real do CPF fica no serviço, não apenas na máscara.
             throw new ValidacaoException("cpf", "O CPF informado é inválido.");
         }
         cliente.setCpf(digitosCpf);

@@ -37,7 +37,7 @@ public final class DialogProduto extends DialogFormularioBase {
     private final JTextField txtCodigo = TemaVisual.criarCampoTexto(12, "Ex.: DP-001");
     private final JTextField txtDescricao = TemaVisual.criarCampoTexto(
             26, "Ex.: Café Torrado e Moído 500 g");
-    private final JTextField txtPreco = TemaVisual.criarCampoMascarado(Mascara.DECIMAL, 12);
+    private final JTextField txtPreco = TemaVisual.criarCampoMascarado(Mascara.DECIMAL, 12);  // Roteiro Victor: preço editável com máscara decimal; pedidos antigos mantêm o preço copiado.
     private final JComboBox<Fornecedor> cmbFornecedor = new JComboBox<>();
     private final JDateChooser dtCadastro = TemaVisual.criarSeletorData();
     private final JTextArea txtObservacoes = TemaVisual.criarAreaTexto(

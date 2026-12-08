@@ -77,16 +77,16 @@ public class PedidoJdbcDAO implements PedidoDAO {
             """;
 
     @Override
-    public void inserir(Pedido pedido) throws PersistenciaException {
+    public void inserir(Pedido pedido) throws PersistenciaException {  // Roteiro Victor: inserir() grava cabeçalho + itens na mesma transação.
         String sqlPedido = """
                 INSERT INTO pedido (cliente_id, representante_id, data_pedido, data_faturamento, status, observacoes, percentual_comissao)
                 VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
         try (Connection con = ConexaoBanco.obterConexao()) {
             boolean autoCommitOriginal = con.getAutoCommit();
-            con.setAutoCommit(false);
+            con.setAutoCommit(false);  // Roteiro Breno: breakpoint PedidoJdbcDAO:87 — início da transação.
             try {
-                try (PreparedStatement ps = con.prepareStatement(sqlPedido, Statement.RETURN_GENERATED_KEYS)) {
+                try (PreparedStatement ps = con.prepareStatement(sqlPedido, Statement.RETURN_GENERATED_KEYS)) {  // Roteiro Victor: RETURN_GENERATED_KEYS fornece o id usado nos itens.
                     preencherCabecalho(ps, pedido);
                     ps.executeUpdate();
                     try (ResultSet rs = ps.getGeneratedKeys()) {
@@ -97,15 +97,15 @@ public class PedidoJdbcDAO implements PedidoDAO {
                     }
                 }
                 inserirItens(con, pedido);
-                con.commit();
+                con.commit();  // Roteiro Victor: commit() após gravar cabeçalho e itens.
             } catch (SQLException | PersistenciaException e) {
-                con.rollback();
+                con.rollback();  // Roteiro Victor: qualquer SQLException cai no rollback().
                 if (e instanceof PersistenciaException pe) {
                     throw pe;
                 }
                 throw new PersistenciaException("Erro ao inserir pedido: " + e.getMessage(), e);
             } finally {
-                con.setAutoCommit(autoCommitOriginal);
+                con.setAutoCommit(autoCommitOriginal);  // Roteiro Victor: finally restaura o autoCommit original.
             }
         } catch (SQLException e) {
             throw new PersistenciaException("Erro ao inserir pedido: " + e.getMessage(), e);
@@ -113,7 +113,7 @@ public class PedidoJdbcDAO implements PedidoDAO {
     }
 
     @Override
-    public void atualizar(Pedido pedido) throws PersistenciaException {
+    public void atualizar(Pedido pedido) throws PersistenciaException {  // Roteiro Victor: atualizar() repete o padrão transacional.
         String sqlPedido = """
                 UPDATE pedido
                 SET cliente_id = ?, representante_id = ?, data_pedido = ?,
@@ -189,7 +189,7 @@ public class PedidoJdbcDAO implements PedidoDAO {
     }
 
     @Override
-    public void atualizarStatus(Pedido pedido) throws PersistenciaException {
+    public void atualizarStatus(Pedido pedido) throws PersistenciaException {  // Roteiro Victor: atualizarStatus() persiste também o percentual_comissao congelado.
         String sql = """
                 UPDATE pedido
                 SET status = ?, data_faturamento = ?, percentual_comissao = ?
@@ -336,7 +336,7 @@ public class PedidoJdbcDAO implements PedidoDAO {
             return Collections.emptyMap();
         }
         String marcadores = idsPedidos.stream().map(id -> "?").collect(Collectors.joining(", "));
-        String sql = SELECT_ITENS_BASE + "WHERE ip.pedido_id IN (" + marcadores + ") ORDER BY ip.id";
+        String sql = SELECT_ITENS_BASE + "WHERE ip.pedido_id IN (" + marcadores + ") ORDER BY ip.id";  // Roteiro Victor: carrega itens em lote com IN (...) para evitar N+1.
 
         Map<Long, List<ItemPedido>> mapa = new HashMap<>();
         try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -392,7 +392,7 @@ public class PedidoJdbcDAO implements PedidoDAO {
                 rs.getObject("ped_data_faturamento", LocalDate.class),
                 StatusPedido.valueOf(rs.getString("ped_status")),
                 rs.getString("ped_observacoes"),
-                rs.getBigDecimal("ped_percentual_comissao")
+                rs.getBigDecimal("ped_percentual_comissao")  // Roteiro Victor: o percentual congelado também é lido do banco.
         );
     }
 

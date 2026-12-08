@@ -25,7 +25,7 @@ VALUES ('Juliana Martins Costa', '40560441045', '(43) 99644-5566', 'juliana.cost
 
 -- ---------------------------------------------------------- Clientes
 INSERT INTO cliente (nome, cpf, telefone, email, logradouro, numero, bairro, cidade, uf, cep, setor_id, data_cadastro, observacoes)
-VALUES ('Ana Paula Ferreira', '87526238158', '(45) 3268-1010', 'ana.ferreira@email.com', 'Rua Paraná', '120', 'Centro',
+VALUES ('Ana Paula Ferreira', '87526238158', '(45) 3268-1010', 'ana.ferreira@email.com', 'Rua Paraná', '120', 'Centro',  -- Roteiro Victor: Ana Paula (CLI-000001) possui pedidos; demonstra inativação em vez de exclusão.
         'Santa Helena', 'PR', '85892000', (SELECT id FROM setor WHERE nome = 'Oeste do Paraná'), DATE '2025-05-10', 'Mercearia no centro');
 INSERT INTO cliente (nome, cpf, telefone, email, logradouro, numero, bairro, cidade, uf, cep, setor_id, data_cadastro, observacoes)
 VALUES ('João Batista Moreira', '78617768916', '(45) 3264-2020', 'joao.moreira@email.com', 'Av. Brasília', '845', 'Jardim Irene',
@@ -49,7 +49,7 @@ INSERT INTO cliente (nome, cpf, telefone, email, logradouro, numero, bairro, cid
 VALUES ('Gustavo Henrique Silva', '14409585991', '(44) 3262-8080', 'gustavo.silva@email.com', 'Av. Brasil', '3200', 'Zona 01',
         'Maringá', 'PR', '87013000', (SELECT id FROM setor WHERE nome = 'Norte do Paraná'), DATE '2026-02-11', 'Cliente atacadista');
 
--- Gera o codigo do cliente (CLI-000001, CLI-000002, ...) a partir do id
+-- Gera o codigo do cliente (CLI-000001, CLI-000002, ...) a partir do id  -- Roteiro Victor: código legível derivado do id técnico.
 UPDATE cliente SET codigo = 'CLI-' || LPAD(CAST(id AS VARCHAR), 6, '0') WHERE codigo IS NULL;
 
 -- ------------------------------------------------------- Fornecedores
@@ -68,7 +68,7 @@ VALUES ('Biscoitos Colonial Ltda', 'Colonial', '45932069000191', '(49) 3322-4000
 
 -- ----------------------------------------------------------- Produtos
 INSERT INTO produto (codigo, descricao, preco_unitario, fornecedor_id, data_cadastro, observacoes)
-VALUES ('DP-001', 'Bala de goma sortida 1kg', 18.90, (SELECT id FROM fornecedor WHERE cnpj = '04879698000118'), DATE '2025-04-01', NULL);
+VALUES ('DP-001', 'Bala de goma sortida 1kg', 18.90, (SELECT id FROM fornecedor WHERE cnpj = '04879698000118'), DATE '2025-04-01', NULL);  -- Roteiro Victor: produto DP-001 usado no exemplo de alteração de preço.
 INSERT INTO produto (codigo, descricao, preco_unitario, fornecedor_id, data_cadastro, observacoes)
 VALUES ('DP-002', 'Pirulito de morango cx 50un', 22.50, (SELECT id FROM fornecedor WHERE cnpj = '04879698000118'), DATE '2025-04-01', NULL);
 INSERT INTO produto (codigo, descricao, preco_unitario, fornecedor_id, data_cadastro, observacoes)

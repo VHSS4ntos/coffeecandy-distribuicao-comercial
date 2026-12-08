@@ -11,7 +11,7 @@ import java.util.Objects;
  *
  * @author Equipe CoffeeCandy
  */
-public abstract class Entidade {
+public abstract class Entidade {  // Roteiro Marco: raiz da hierarquia Entidade -> EntidadeCadastral -> Pessoa -> Cliente/Representante.
 
     /** Identificador único (chave primária). É {@code null} enquanto o objeto não foi salvo. */
     private Long id;

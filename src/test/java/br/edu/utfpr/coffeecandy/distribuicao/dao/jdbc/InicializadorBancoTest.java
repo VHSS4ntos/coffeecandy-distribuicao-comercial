@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DisplayName("Divisão de scripts SQL")
-class InicializadorBancoTest {
+class InicializadorBancoTest {  // Roteiro Victor: cobre literais, aspas escapadas e comentários do parser SQL.
 
     @Test
     @DisplayName("não divide ponto e vírgula dentro de literal de texto")

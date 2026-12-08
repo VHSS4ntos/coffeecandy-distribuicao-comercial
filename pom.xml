@@ -13,7 +13,7 @@
     <description>Projeto final da disciplina de Programacao Orientada a Objetos - UTFPR Santa Helena (equipe CoffeeCandy).</description>
 
     <properties>
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>17</maven.compiler.release>  <!-- Roteiro Marco: Java 17 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <main.class>br.edu.utfpr.coffeecandy.distribuicao.Main</main.class>
@@ -24,19 +24,19 @@
         <dependency>
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
-            <version>2.3.232</version>
+            <version>2.3.232</version>  <!-- Roteiro Marco: H2 2.3.232 embarcado -->
         </dependency>
         <!-- JCalendar: componentes Swing para selecao de datas (JDateChooser) -->
         <dependency>
             <groupId>com.toedter</groupId>
             <artifactId>jcalendar</artifactId>
-            <version>1.4</version>
+            <version>1.4</version>  <!-- Roteiro Marco: JCalendar 1.4 convertido por ConversorData -->
         </dependency>
         <!-- Testes automatizados (JUnit 5) -->
         <dependency>
             <groupId>org.junit.jupiter</groupId>
             <artifactId>junit-jupiter</artifactId>
-            <version>5.11.4</version>
+            <version>5.11.4</version>  <!-- Roteiro Marco: JUnit Jupiter 5.11.4 -->
             <scope>test</scope>
         </dependency>
     </dependencies>
@@ -59,7 +59,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>3.6.0</version>
+                <version>3.6.0</version>  <!-- Roteiro Marco: Maven Shade gera jar executável com as dependências -->
                 <executions>
                     <execution>
                         <phase>package</phase>
@@ -105,7 +105,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.2</version>
+                <version>3.5.2</version>  <!-- Roteiro Marco: Surefire 3.5.2 -->
             </plugin>
         </plugins>
     </build>

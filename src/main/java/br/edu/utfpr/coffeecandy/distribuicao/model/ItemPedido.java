@@ -24,7 +24,7 @@ public class ItemPedido {
     private Long id;
     private final Produto produto;
     private int quantidade;
-    private final BigDecimal precoUnitario;
+    private final BigDecimal precoUnitario;  // Roteiro Marco/Victor: preço copiado no item preserva o valor praticado na venda.
     private final BigDecimal percentualDesconto;
 
     /**
@@ -55,7 +55,7 @@ public class ItemPedido {
         this.id = id;
         this.produto = produto;
         this.quantidade = quantidade;
-        this.precoUnitario = precoUnitario.setScale(ESCALA_MOEDA, RoundingMode.HALF_UP);
+        this.precoUnitario = precoUnitario.setScale(ESCALA_MOEDA, RoundingMode.HALF_UP);  // Roteiro Marco: BigDecimal com escala 2 e HALF_UP evita erro de centavo.
         this.percentualDesconto = percentualDesconto == null
                 ? BigDecimal.ZERO.setScale(ESCALA_MOEDA)
                 : percentualDesconto.setScale(ESCALA_MOEDA, RoundingMode.HALF_UP);

@@ -81,7 +81,7 @@ public final class FormatadorNumero {
      * @return valor convertido com 2 casas decimais
      * @throws ValidacaoException se o texto não representar um número válido
      */
-    public static BigDecimal converter(String texto, String nomeCampo, boolean obrigatorio)
+    public static BigDecimal converter(String texto, String nomeCampo, boolean obrigatorio)  // Roteiro Marco: aceita 1.234,56 / 1234,56 / 1234.56; "1.234" é milhar, não 1,23.
             throws ValidacaoException {
         String limpo = texto == null ? "" : texto.replace("R$", "").replace("%", "").trim();
         if (limpo.isEmpty()) {

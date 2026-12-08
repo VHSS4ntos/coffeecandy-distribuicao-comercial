@@ -47,7 +47,7 @@ public class Pedido extends Entidade {
      */
     private BigDecimal percentualComissao;
     /** Itens do pedido (composição: os itens não existem sem o pedido). */
-    private final List<ItemPedido> itens = new ArrayList<>();
+    private final List<ItemPedido> itens = new ArrayList<>();  // Roteiro Marco: composição — os itens não existem sem o pedido.
 
     /** Cria um novo pedido em aberto, datado de hoje. */
     public Pedido() {
@@ -116,7 +116,7 @@ public class Pedido extends Entidade {
      * @return o item criado ou atualizado
      * @throws NegocioException se o pedido não estiver aberto ou os dados forem inválidos
      */
-    public ItemPedido adicionarItem(Produto produto, int quantidade, BigDecimal percentualDesconto)
+    public ItemPedido adicionarItem(Produto produto, int quantidade, BigDecimal percentualDesconto)  // Roteiro Breno: repetir o mesmo produto soma a quantidade (regra do domínio).
             throws NegocioException {
         verificarAlteracaoPermitida();
         if (produto == null) {
@@ -132,7 +132,7 @@ public class Pedido extends Entidade {
             throw new ValidacaoException("quantidade", "A quantidade deve ser maior que zero.");
         }
         BigDecimal desconto = percentualDesconto == null ? BigDecimal.ZERO : percentualDesconto;
-        if (desconto.signum() < 0 || desconto.compareTo(DESCONTO_MAXIMO) > 0) {
+        if (desconto.signum() < 0 || desconto.compareTo(DESCONTO_MAXIMO) > 0) {  // Roteiro Breno: desconto limitado a 99,99% no domínio, não só na tela.
             throw new ValidacaoException("desconto", "O desconto deve estar entre 0% e 99,99%.");
         }
 
@@ -165,7 +165,7 @@ public class Pedido extends Entidade {
      * @return lista imutável de itens
      */
     public List<ItemPedido> getItens() {
-        return Collections.unmodifiableList(itens);
+        return Collections.unmodifiableList(itens);  // Roteiro Marco: lista somente leitura (Collections.unmodifiableList).
     }
 
     /**
@@ -222,7 +222,7 @@ public class Pedido extends Entidade {
      *
      * @return valor da comissão, ou zero se não houver representante
      */
-    public BigDecimal calcularComissao() {
+    public BigDecimal calcularComissao() {  // Roteiro Marco: usa o percentual congelado; sem snapshot, consultaria o cadastro atual.
         if (representante == null) {
             return zero();
         }
@@ -248,7 +248,7 @@ public class Pedido extends Entidade {
      * @param data data do faturamento (não pode ser anterior à data do pedido nem futura)
      * @throws NegocioException se o pedido não puder ser faturado
      */
-    public void faturar(LocalDate data) throws NegocioException {
+    public void faturar(LocalDate data) throws NegocioException {  // Roteiro Marco: faturar() grava data/status e o snapshot da comissão.
         if (!status.podeMudarPara(StatusPedido.FATURADO)) {
             throw new NegocioException("Somente pedidos em aberto podem ser faturados. Status atual: "
                     + status.getDescricao() + ".");
@@ -268,7 +268,7 @@ public class Pedido extends Entidade {
         }
         this.dataFaturamento = data;
         this.status = StatusPedido.FATURADO;
-        this.percentualComissao = representante != null
+        this.percentualComissao = representante != null  // Roteiro Marco: snapshot — percentual vigente gravado no pedido no faturamento.
                 ? representante.getPercentualComissao()
                 : null;
     }

@@ -85,7 +85,7 @@ public final class ValidadorCampos {
         String cepBruto = endereco.getCep();
         if (cepBruto != null && !cepBruto.isBlank()) {
             String digitosCep = ValidadorDocumento.somenteDigitos(cepBruto);
-            if (digitosCep.length() != 8) {
+            if (digitosCep.length() != 8) {  // Roteiro Victor: CEP com menos de 8 dígitos é recusado e o foco vai para o campo.
                 throw new ValidacaoException("cep", "O CEP deve conter 8 dígitos.");
             }
             endereco.setCep(digitosCep);

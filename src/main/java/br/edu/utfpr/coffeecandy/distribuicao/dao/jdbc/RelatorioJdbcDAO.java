@@ -73,7 +73,7 @@ public class RelatorioJdbcDAO implements RelatorioDAO {
             """;
 
     @Override
-    public List<LinhaFaturamento> consultarFaturamento(LocalDate dataInicial, LocalDate dataFinal,
+    public List<LinhaFaturamento> consultarFaturamento(LocalDate dataInicial, LocalDate dataFinal,  // Roteiro Victor: agregações por fornecedor/representante/setor sobre FATURADO; COALESCE só como fallback legado.
                                                        TipoAgrupamento agrupamento) throws PersistenciaException {
         String sql = switch (agrupamento) {
             case FORNECEDOR -> SQL_POR_FORNECEDOR;

@@ -50,7 +50,7 @@ public class ProdutoService extends CadastroService<Produto> {
                 prod.getDescricao(), "descricao", "Descrição do produto", 150));
 
         if (prod.getPrecoUnitario() == null || prod.getPrecoUnitario().signum() <= 0) {
-            throw new ValidacaoException("precoUnitario", "O preço unitário deve ser maior que zero.");
+            throw new ValidacaoException("precoUnitario", "O preço unitário deve ser maior que zero.");  // Roteiro Victor: preço zero/negativo bloqueado no serviço.
         }
 
         if (prod.getFornecedor() == null || prod.getFornecedor().getId() == null) {

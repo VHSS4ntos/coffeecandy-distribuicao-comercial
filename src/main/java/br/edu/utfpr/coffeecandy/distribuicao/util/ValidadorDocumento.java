@@ -35,7 +35,7 @@ public final class ValidadorDocumento {
      * @param cpf CPF com ou sem pontuação
      * @return {@code true} se o CPF for válido
      */
-    public static boolean isCpfValido(String cpf) {
+    public static boolean isCpfValido(String cpf) {  // Roteiro Marco: CPF validado pelo módulo 11 e sequências repetidas rejeitadas.
         String digitos = somenteDigitos(cpf);
         if (digitos.length() != TAMANHO_CPF || todosIguais(digitos)) {
             return false;
@@ -51,7 +51,7 @@ public final class ValidadorDocumento {
      * @param cnpj CNPJ com ou sem pontuação
      * @return {@code true} se o CNPJ for válido
      */
-    public static boolean isCnpjValido(String cnpj) {
+    public static boolean isCnpjValido(String cnpj) {  // Roteiro Marco: CNPJ validado pelo módulo 11 (pesos diferentes do CPF).
         String digitos = somenteDigitos(cnpj);
         if (digitos.length() != TAMANHO_CNPJ || todosIguais(digitos)) {
             return false;

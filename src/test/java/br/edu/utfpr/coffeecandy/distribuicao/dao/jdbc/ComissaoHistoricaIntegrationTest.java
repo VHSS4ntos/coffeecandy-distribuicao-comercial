@@ -21,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DisplayName("Comissões históricas com dados de exemplo")
-class ComissaoHistoricaIntegrationTest {
+class ComissaoHistoricaIntegrationTest {  // Roteiro Breno: altera representantes para 99% e comprova que o histórico não muda.
 
     private final PedidoService pedidoService = new PedidoService();
     private final RelatorioJdbcDAO relatorioDAO = new RelatorioJdbcDAO();

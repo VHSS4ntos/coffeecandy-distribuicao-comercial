@@ -46,7 +46,7 @@ public final class GraficoBarrasHorizontal extends JPanel {
     }
 
     @Override
-    protected void paintComponent(Graphics g) {
+    protected void paintComponent(Graphics g) {  // Roteiro Breno/Marco: gráfico Java2D desenhado sem biblioteca externa.
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
