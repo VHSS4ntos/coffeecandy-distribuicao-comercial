@@ -24,7 +24,7 @@ public final class DialogSetor extends DialogFormularioBase {
     private final transient SetorController controller;
     private final transient Setor setor;
 
-    private final JTextField txtNome = TemaVisual.criarCampoTexto(28, "Ex.: Oeste do Paraná");  // Roteiro Marco: placeholder orienta o preenchimento sem virar conteúdo.
+    private final JTextField txtNome = TemaVisual.criarCampoTexto(28, "Ex.: Oeste do Paraná");
     private final JTextArea txtDescricao = TemaVisual.criarAreaTexto(
             4, 28, "Ex.: Cascavel, Toledo, Foz do Iguaçu e região.");
     private final JCheckBox chkAtivo = new JCheckBox("Cadastro ativo");

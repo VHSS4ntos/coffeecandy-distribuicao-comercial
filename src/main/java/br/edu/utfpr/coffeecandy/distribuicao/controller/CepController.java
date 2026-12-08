@@ -39,7 +39,7 @@ public class CepController {
      * @return endereço com logradouro, bairro, cidade e UF
      * @throws NegocioException se o CEP for inválido, não existir ou o serviço falhar
      */
-    public Endereco buscar(String cep) throws NegocioException {  // Roteiro Victor: controller faz a ponte entre a visão e o ViaCEP.
+    public Endereco buscar(String cep) throws NegocioException {
         return consultaCepService.buscar(cep);
     }
 }

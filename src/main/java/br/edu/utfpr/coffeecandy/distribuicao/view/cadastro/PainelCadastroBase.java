@@ -86,7 +86,7 @@ public abstract class PainelCadastroBase<T extends EntidadeCadastral> extends JP
         txtPesquisa.setToolTipText("Digite nome, código, CPF/CNPJ ou cidade e pressione Enter");
         txtPesquisa.addActionListener(e -> recarregarTabela());
 
-        chkApenasAtivos = new JCheckBox("Mostrar apenas ativos");  // Roteiro Victor: "Mostrar apenas ativos" remove inativados da lista.
+        chkApenasAtivos = new JCheckBox("Mostrar apenas ativos");
         chkApenasAtivos.setOpaque(false);
         chkApenasAtivos.setFont(TemaVisual.FONTE_PADRAO);
         chkApenasAtivos.setForeground(TemaVisual.COR_TEXTO);
@@ -95,7 +95,7 @@ public abstract class PainelCadastroBase<T extends EntidadeCadastral> extends JP
         JButton btnBuscar = TemaVisual.criarBotaoSecundario("Filtrar");
         btnBuscar.addActionListener(e -> recarregarTabela());
 
-        JButton btnLimpar = TemaVisual.criarBotaoSecundario("Limpar");  // Roteiro Victor: Limpar zera a pesquisa e volta a listar todos.
+        JButton btnLimpar = TemaVisual.criarBotaoSecundario("Limpar");
         btnLimpar.addActionListener(e -> {
             txtPesquisa.setText("");
             chkApenasAtivos.setSelected(false);
@@ -136,7 +136,7 @@ public abstract class PainelCadastroBase<T extends EntidadeCadastral> extends JP
         // Tabela central
         tabela = new JTable(tableModel);
         TemaVisual.estilizarTabela(tabela);
-        tabela.addMouseListener(new MouseAdapter() {  // Roteiro Victor: duplo clique reaproveita o formulário no modo atualizar.
+        tabela.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
                 if (e.getClickCount() == 2 && tabela.getSelectedRow() >= 0) {
@@ -177,7 +177,7 @@ public abstract class PainelCadastroBase<T extends EntidadeCadastral> extends JP
             String termo = txtPesquisa.getText();
             List<T> registros = (termo == null || termo.isBlank())
                     ? controller.listarTodos()
-                    : controller.pesquisar(termo);  // Roteiro Victor: termo de pesquisa chega ao DAO e vira LIKE parametrizado.
+                    : controller.pesquisar(termo);
             if (chkApenasAtivos.isSelected()) {
                 registros = registros.stream()
                         .filter(EntidadeCadastral::isAtivo)
@@ -239,7 +239,7 @@ public abstract class PainelCadastroBase<T extends EntidadeCadastral> extends JP
             return;
         }
         try {
-            if (controller.possuiVinculos(selecionado.getId())) {  // Roteiro Victor: com vínculos, oferece inativação em vez de exclusão física.
+            if (controller.possuiVinculos(selecionado.getId())) {
                 if (selecionado.isAtivo()) {
                     boolean inativar = MensagensUI.confirmar(this,
                             "\"" + selecionado.getDescricaoResumida() + "\" já possui vínculos no histórico "

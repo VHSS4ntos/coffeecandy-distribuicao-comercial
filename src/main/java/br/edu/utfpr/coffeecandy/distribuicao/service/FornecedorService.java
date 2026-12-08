@@ -45,7 +45,7 @@ public class FornecedorService extends CadastroService<Fornecedor> {
         if (digitosCnpj.isEmpty()) {
             throw new ValidacaoException("cnpj", "Informe o CNPJ do fornecedor.");
         }
-        if (!ValidadorDocumento.isCnpjValido(digitosCnpj)) {  // Roteiro Victor: CNPJ inválido é bloqueado pelo módulo 11 no serviço.
+        if (!ValidadorDocumento.isCnpjValido(digitosCnpj)) {
             throw new ValidacaoException("cnpj", "O CNPJ informado é inválido.");
         }
         forn.setCnpj(digitosCnpj);

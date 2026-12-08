@@ -26,7 +26,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @DisplayName("Persistência JDBC de pedidos")
-class PedidoJdbcDAOIntegrationTest {  // Roteiro Breno: integração com H2 em memória prova o rollback quando um item falha.
+class PedidoJdbcDAOIntegrationTest {
 
     private final PedidoJdbcDAO pedidoDAO = new PedidoJdbcDAO();
 

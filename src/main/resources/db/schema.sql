@@ -107,11 +107,11 @@ CREATE TABLE IF NOT EXISTS pedido (
 );
 
 -- Migracao para bancos criados antes do snapshot de comissao.
-ALTER TABLE pedido ADD COLUMN IF NOT EXISTS percentual_comissao DECIMAL(5,2);  -- Roteiro Victor: migração idempotente com ADD COLUMN IF NOT EXISTS.
+ALTER TABLE pedido ADD COLUMN IF NOT EXISTS percentual_comissao DECIMAL(5,2);
 
 -- Congela o percentual atual nos faturamentos antigos que ainda nao possuem
 -- o valor registrado. Idempotente: so afeta pedidos faturados com valor nulo.
-UPDATE pedido  -- Roteiro Victor: UPDATE idempotente preenche pedidos FATURADO legados.
+UPDATE pedido
 SET percentual_comissao = (
     SELECT r.percentual_comissao FROM representante r WHERE r.id = pedido.representante_id
 )

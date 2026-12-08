@@ -28,7 +28,7 @@ public class Cliente extends Pessoa {
      * @param id identificador gerado pelo banco
      * @return código no formato {@code CLI-000000}
      */
-    public static String gerarCodigo(long id) {  // Roteiro Victor: chave legível CLI-000009 gerada a partir do id técnico.
+    public static String gerarCodigo(long id) {
         return String.format("%s%06d", PREFIXO_CODIGO, id);
     }
 

@@ -435,7 +435,7 @@ public final class DialogPedido extends JDialog {
             pedido.setDataPedido(ConversorData.paraLocalDate(dtPedido.getDate()));
             pedido.setObservacoes(txtObservacoes.getText());
 
-            controller.salvar(pedido);  // Roteiro Breno: breakpoint DialogPedido:438 — controller.salvar(pedido).
+            controller.salvar(pedido);
             confirmado = true;
             dispose();
         } catch (Exception ex) {

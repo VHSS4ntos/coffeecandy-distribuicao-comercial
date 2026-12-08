@@ -17,7 +17,7 @@ import java.awt.RenderingHints;
  *
  * @author Equipe CoffeeCandy
  */
-public final class CampoTextoComPlaceholder extends JTextField {  // Roteiro Breno: placeholder é apenas pintado; nunca entra no documento nem no banco.
+public final class CampoTextoComPlaceholder extends JTextField {
 
     private static final long serialVersionUID = 1L;
 

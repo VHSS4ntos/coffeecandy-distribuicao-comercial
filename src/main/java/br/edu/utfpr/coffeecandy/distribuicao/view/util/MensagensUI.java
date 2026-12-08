@@ -53,7 +53,7 @@ public final class MensagensUI {
             if (ve.getCampo() != null && campos != null) {
                 JComponent alvo = campos.get(ve.getCampo());
                 if (alvo != null) {
-                    alvo.requestFocusInWindow();  // Roteiro Breno: foco automático no campo apontado pela ValidacaoException.
+                    alvo.requestFocusInWindow();
                     if (alvo instanceof JTextComponent texto) {
                         texto.selectAll();
                     }

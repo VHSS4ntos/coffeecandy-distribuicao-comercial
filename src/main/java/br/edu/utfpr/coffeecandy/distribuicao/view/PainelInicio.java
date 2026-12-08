@@ -84,7 +84,7 @@ public final class PainelInicio extends JPanel {
         // 2. Linha de 4 KPIs com faixa colorida
         JPanel gradeKpis = new JPanel(new GridLayout(1, 4, 14, 0));
         gradeKpis.setOpaque(false);
-        gradeKpis.add(criarCardKpi("Faturamento Acumulado", lblFaturamentoAcumulado,  // Roteiro Marco: quatro KPIs calculados a partir do banco, sem valores fixos na tela.
+        gradeKpis.add(criarCardKpi("Faturamento Acumulado", lblFaturamentoAcumulado,
                 lblSubFaturamento, TemaVisual.COR_SUCESSO));
         gradeKpis.add(criarCardKpi("Comissões Geradas", lblComissoesAcumuladas,
                 lblSubComissoes, TemaVisual.COR_PRIMARIA));

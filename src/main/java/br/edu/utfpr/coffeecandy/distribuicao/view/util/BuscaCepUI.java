@@ -114,9 +114,9 @@ public final class BuscaCepUI {
         campoCep.setToolTipText(DICA_PADRAO);
     }
 
-    private void buscar(boolean avisarErro) {  // Roteiro Victor/Breno: SwingWorker consulta o ViaCEP; se falhar, avisa e permite preencher manualmente sem alterar o número.
+    private void buscar(boolean avisarErro) {
         String cep = ValidadorDocumento.somenteDigitos(campoCep.getText());
-        if (cep.length() != 8 || cep.equals(ultimoCepConsultado)) {  // Roteiro Victor: o ViaCEP só é consultado quando o CEP tem 8 dígitos.
+        if (cep.length() != 8 || cep.equals(ultimoCepConsultado)) {
             return;
         }
         ultimoCepConsultado = cep;

@@ -30,7 +30,7 @@ public final class DialogFornecedor extends DialogFormularioBase {
 
     private final JTextField txtRazaoSocial = TemaVisual.criarCampoTexto(28, "Ex.: Café Serra Azul Ltda.");
     private final JTextField txtNomeFantasia = TemaVisual.criarCampoTexto(22, "Ex.: Café Serra Azul");
-    private final JTextField txtCnpj = TemaVisual.criarCampoMascarado(Mascara.CNPJ, 18);  // Roteiro Victor/Breno: máscara de CNPJ formata enquanto se digita.
+    private final JTextField txtCnpj = TemaVisual.criarCampoMascarado(Mascara.CNPJ, 18);
     private final JTextField txtTelefone = TemaVisual.criarCampoMascarado(Mascara.TELEFONE, 14);
     private final JTextField txtEmail = TemaVisual.criarCampoMascarado(Mascara.EMAIL, 22);
 
@@ -39,7 +39,7 @@ public final class DialogFornecedor extends DialogFormularioBase {
     private final JTextField txtBairro = TemaVisual.criarCampoTexto(16, "Ex.: Centro");
     private final JTextField txtCidade = TemaVisual.criarCampoTexto(18, "Ex.: Cascavel");
     private final JComboBox<String> cmbUf = new JComboBox<>(ValidadorCampos.UFS_BRASIL);
-    private final JTextField txtCep = TemaVisual.criarCampoMascarado(Mascara.CEP, 10);  // Roteiro Victor: CEP do fornecedor usa o mesmo preenchimento automático.
+    private final JTextField txtCep = TemaVisual.criarCampoMascarado(Mascara.CEP, 10);
 
     private final JCheckBox chkAtivo = new JCheckBox("Cadastro ativo");
 

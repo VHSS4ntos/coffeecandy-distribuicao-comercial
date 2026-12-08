@@ -41,7 +41,7 @@ public abstract class CadastroService<T extends EntidadeCadastral> {
      * @throws NegocioException      se alguma regra de negócio ou validação for violada
      * @throws PersistenciaException em caso de falha no banco de dados
      */
-    public void salvar(T entidade) throws NegocioException, PersistenciaException {  // Roteiro Breno: Template Method — salvar() define o esqueleto (validar, inserir/atualizar, DAO).
+    public void salvar(T entidade) throws NegocioException, PersistenciaException {
         if (entidade == null) {
             throw new NegocioException("Dados inválidos para salvar " + nomeEntidade + ".");
         }
@@ -60,11 +60,11 @@ public abstract class CadastroService<T extends EntidadeCadastral> {
      * @throws NegocioException      se o registro possuir vínculos que impeçam a exclusão
      * @throws PersistenciaException em caso de falha no banco de dados
      */
-    public void excluir(Long id) throws NegocioException, PersistenciaException {  // Roteiro Breno: excluir() bloqueia exclusão física quando há vínculos.
+    public void excluir(Long id) throws NegocioException, PersistenciaException {
         if (id == null) {
             throw new NegocioException("Selecione um " + nomeEntidade + " para excluir.");
         }
-        if (dao.possuiVinculos(id)) {  // Roteiro Victor/Breno: integridade referencial — vínculos exigem inativação.
+        if (dao.possuiVinculos(id)) {
             throw new NegocioException("Não é possível excluir este " + nomeEntidade
                     + " porque ele já possui vínculos no sistema. "
                     + "Utilize a opção de inativar para preservar o histórico comercial.");
@@ -80,7 +80,7 @@ public abstract class CadastroService<T extends EntidadeCadastral> {
      * @throws NegocioException      se o identificador não for informado
      * @throws PersistenciaException em caso de falha no banco de dados
      */
-    public void alterarAtivo(Long id, boolean ativo) throws NegocioException, PersistenciaException {  // Roteiro Victor: reativar/inativar preserva o histórico em vez de apagar.
+    public void alterarAtivo(Long id, boolean ativo) throws NegocioException, PersistenciaException {
         if (id == null) {
             throw new NegocioException("Selecione um " + nomeEntidade + ".");
         }
@@ -147,5 +147,5 @@ public abstract class CadastroService<T extends EntidadeCadastral> {
      * @throws NegocioException      em caso de violação de validação ou regra de negócio
      * @throws PersistenciaException em caso de falha ao consultar unicidade no banco
      */
-    protected abstract void validar(T entidade) throws NegocioException, PersistenciaException;  // Roteiro Breno: subclasses implementam apenas validar(T).
+    protected abstract void validar(T entidade) throws NegocioException, PersistenciaException;
 }

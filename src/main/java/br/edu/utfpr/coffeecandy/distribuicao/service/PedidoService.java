@@ -78,7 +78,7 @@ public class PedidoService {
             }
         }
 
-        if (!rep.atendeCliente(cli)) {  // Roteiro Breno: breakpoint PedidoService:81 — regra de setor representante x cliente.
+        if (!rep.atendeCliente(cli)) {
             String setorRep = rep.getSetor() != null ? rep.getSetor().getNome() : "não informado";
             String setorCli = cli.getSetor() != null ? cli.getSetor().getNome() : "não informado";
             throw new NegocioException("O representante \"" + rep.getNome()
@@ -95,7 +95,7 @@ public class PedidoService {
 
         pedido.setObservacoes(ValidadorCampos.opcional(
                 pedido.getObservacoes(), "observacoes", "Observações", 500));
-  // Roteiro Breno: pedido vazio é bloqueado no serviço, não apenas na tela.
+
         if (pedido.getItens().isEmpty()) {
             throw new NegocioException("Adicione ao menos um item ao pedido antes de salvar.");
         }

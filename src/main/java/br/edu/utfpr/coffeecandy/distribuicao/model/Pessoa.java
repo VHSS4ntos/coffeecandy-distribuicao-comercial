@@ -9,7 +9,7 @@ package br.edu.utfpr.coffeecandy.distribuicao.model;
  *
  * @author Equipe CoffeeCandy
  */
-public abstract class Pessoa extends EntidadeCadastral {  // Roteiro Marco: herança/polimorfismo — Pessoa especializa EntidadeCadastral.
+public abstract class Pessoa extends EntidadeCadastral {
 
     private String nome;
     /** CPF armazenado somente com os 11 dígitos, sem pontuação. */

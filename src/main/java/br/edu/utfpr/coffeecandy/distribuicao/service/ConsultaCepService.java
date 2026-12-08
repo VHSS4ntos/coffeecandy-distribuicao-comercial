@@ -55,7 +55,7 @@ public class ConsultaCepService {
      * @throws NegocioException se o CEP for inválido, não existir ou o serviço
      *                          estiver indisponível
      */
-    public Endereco buscar(String cep) throws NegocioException {  // Roteiro Victor: ViaCEP gratuito, HTTPS, timeout e tratamento de CEP inexistente.
+    public Endereco buscar(String cep) throws NegocioException {
         String digitos = ValidadorDocumento.somenteDigitos(cep);
         if (digitos.length() != 8) {
             throw new NegocioException("Informe um CEP com 8 dígitos para buscar o endereço.");
@@ -71,7 +71,7 @@ public class ConsultaCepService {
 
         try {
             HttpResponse<String> resposta = clienteHttp.send(
-                    requisicao, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));  // Roteiro Victor: resposta JSON lida em UTF-8.
+                    requisicao, HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8));
             if (resposta.statusCode() != 200) {
                 throw new NegocioException(
                         "O serviço de CEP está indisponível no momento. Preencha o endereço manualmente.");

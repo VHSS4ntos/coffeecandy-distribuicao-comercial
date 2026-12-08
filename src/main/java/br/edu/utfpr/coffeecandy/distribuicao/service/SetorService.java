@@ -34,7 +34,7 @@ public class SetorService extends CadastroService<Setor> {
 
     @Override
     protected void validar(Setor setor) throws NegocioException, PersistenciaException {
-        String nome = ValidadorCampos.obrigatorio(setor.getNome(), "nome", "Nome do setor", 80);  // Roteiro Marco: validação também no serviço — a regra não depende só da interface.
+        String nome = ValidadorCampos.obrigatorio(setor.getNome(), "nome", "Nome do setor", 80);
         String descricao = ValidadorCampos.opcional(setor.getDescricao(), "descricao", "Descrição", 255);
         setor.setNome(nome);
         setor.setDescricao(descricao);

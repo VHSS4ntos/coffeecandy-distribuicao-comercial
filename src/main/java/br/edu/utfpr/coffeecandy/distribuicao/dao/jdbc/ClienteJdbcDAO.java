@@ -58,7 +58,7 @@ public class ClienteJdbcDAO implements ClienteDAO {
                     idGerado = rs.getLong(1);
                 }
                 cliente.setId(idGerado);
-                String codigoGerado = Cliente.gerarCodigo(idGerado);  // Roteiro Victor: código legível CLI-000000 gerado após o id técnico.
+                String codigoGerado = Cliente.gerarCodigo(idGerado);
                 try (PreparedStatement psCod = con.prepareStatement(sqlCodigo)) {
                     psCod.setString(1, codigoGerado);
                     psCod.setLong(2, idGerado);
@@ -178,7 +178,7 @@ public class ClienteJdbcDAO implements ClienteDAO {
     }
 
     @Override
-    public List<Cliente> pesquisar(String termo) throws PersistenciaException {  // Roteiro Victor: pesquisa com LIKE parametrizado por nome/código/CPF/cidade/setor.
+    public List<Cliente> pesquisar(String termo) throws PersistenciaException {
         if (termo == null || termo.isBlank()) {
             return listarTodos();
         }

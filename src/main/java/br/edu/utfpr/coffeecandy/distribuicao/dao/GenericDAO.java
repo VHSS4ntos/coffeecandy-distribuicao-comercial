@@ -17,7 +17,7 @@ import java.util.Optional;
  * @param <T> tipo da entidade gerenciada
  * @author Equipe CoffeeCandy
  */
-public interface GenericDAO<T extends Entidade> {  // Roteiro Victor: contrato genérico — o serviço depende da interface, não do JDBC.
+public interface GenericDAO<T extends Entidade> {
 
     /**
      * Insere uma nova entidade no banco e preenche o identificador gerado.

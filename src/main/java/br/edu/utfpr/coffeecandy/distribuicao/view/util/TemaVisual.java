@@ -139,7 +139,7 @@ public final class TemaVisual {
      * @param colunas largura preferida em colunas
      * @return campo mascarado e estilizado
      */
-    public static JTextField criarCampoMascarado(Mascara mascara, int colunas) {  // Roteiro Breno: fábrica combina máscara + placeholder + estilo.
+    public static JTextField criarCampoMascarado(Mascara mascara, int colunas) {
         JTextField txt = criarCampoTexto(colunas, mascara.getPlaceholder());
         mascara.aplicar(txt);
         return txt;

@@ -32,7 +32,7 @@ public final class InicializadorBanco {
      *
      * @throws PersistenciaException em caso de falha na leitura ou execução dos scripts
      */
-    public static void inicializar() throws PersistenciaException {  // Roteiro Victor: schema.sql transacional e carga condicional de dados-exemplo.sql.
+    public static void inicializar() throws PersistenciaException {
         try (Connection conexao = ConexaoBanco.obterConexao()) {
             boolean autoCommitOriginal = conexao.getAutoCommit();
             conexao.setAutoCommit(false);
@@ -96,7 +96,7 @@ public final class InicializadorBanco {
      * @param script conteúdo completo do script
      * @return comandos na ordem em que aparecem, sem trechos vazios
      */
-    static List<String> dividirComandos(String script) {  // Roteiro Victor: parser caractere a caractere (literais, aspas e comentários), não split(";").
+    static List<String> dividirComandos(String script) {
         List<String> comandos = new ArrayList<>();
         StringBuilder atual = new StringBuilder();
         boolean emString = false;

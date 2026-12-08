@@ -37,9 +37,9 @@ public final class DialogCliente extends DialogFormularioBase {
     private final transient ClienteController controller;
     private final transient Cliente cliente;
 
-    private final JTextField txtCodigo = TemaVisual.criarCampoTexto(12);  // Roteiro Victor: campo Código somente leitura; exibe "(automático)" até o cadastro gerar a chave legível.
-    private final JTextField txtNome = TemaVisual.criarCampoTexto(26, "Ex.: Ana Paula Ferreira");  // Roteiro Victor: placeholders "Ex.: ..." orientam o formato e não vão para o banco.
-    private final JTextField txtCpf = TemaVisual.criarCampoMascarado(Mascara.CPF, 14);  // Roteiro Victor/Breno: máscaras de CPF, telefone, e-mail, número e CEP.
+    private final JTextField txtCodigo = TemaVisual.criarCampoTexto(12);
+    private final JTextField txtNome = TemaVisual.criarCampoTexto(26, "Ex.: Ana Paula Ferreira");
+    private final JTextField txtCpf = TemaVisual.criarCampoMascarado(Mascara.CPF, 14);
     private final JTextField txtTelefone = TemaVisual.criarCampoMascarado(Mascara.TELEFONE, 15);
     private final JTextField txtEmail = TemaVisual.criarCampoMascarado(Mascara.EMAIL, 22);
     private final JComboBox<Setor> cmbSetor = new JComboBox<>();
@@ -50,7 +50,7 @@ public final class DialogCliente extends DialogFormularioBase {
     private final JTextField txtBairro = TemaVisual.criarCampoTexto(16, "Ex.: Centro");
     private final JTextField txtCidade = TemaVisual.criarCampoTexto(18, "Ex.: Santa Helena");
     private final JComboBox<String> cmbUf = new JComboBox<>(ValidadorCampos.UFS_BRASIL);
-    private final JTextField txtCep = TemaVisual.criarCampoMascarado(Mascara.CEP, 10);  // Roteiro Victor: máscara de CEP; o número do imóvel continua sendo digitado manualmente.
+    private final JTextField txtCep = TemaVisual.criarCampoMascarado(Mascara.CEP, 10);
 
     private final JTextArea txtObservacoes = TemaVisual.criarAreaTexto(
             3, 28, "Informações adicionais sobre o cliente...");
@@ -130,7 +130,7 @@ public final class DialogCliente extends DialogFormularioBase {
 
         carregarSetores();
         preencherCampos();
-        new BuscaCepUI(this, txtCep, cmbUf, txtLogradouro, txtBairro, txtCidade)  // Roteiro Victor: busca automática de CEP preenche rua, bairro, cidade e UF.
+        new BuscaCepUI(this, txtCep, cmbUf, txtLogradouro, txtBairro, txtCidade)
                 .instalar();
         montarEstrutura("O código único (CLI-000000) é gerado automaticamente na gravação.", form);
     }
